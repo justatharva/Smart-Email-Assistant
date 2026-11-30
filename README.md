@@ -1,4 +1,4 @@
-# ✉️ Smart Email Assistant
+# 📧 Smart Email Assistant
 
 An AI-powered, full-stack email reply generator built with **Java Spring Boot**, **React**, **Groq Cloud API**, and a **Manifest V3 Chrome Extension**. It enables users to generate context-aware, tone-customized email responses either through a standalone web application or directly inside **Gmail** with a single click.
 
@@ -76,8 +76,6 @@ An AI-powered, full-stack email reply generator built with **Java Spring Boot**,
 
 ## 📸 Screenshots
 
-> *Note: Create a `screenshots/` folder in the root directory and add your PNG/GIF captures using the filenames below.*
-
 | Gmail Extension Integration | Web Application Interface |
 | :---: | :---: |
 | ![Gmail AI Reply Button](screenshots/Extension_Load.png) | ![React Web App UI](screenshots/Light_Mode.png) |
@@ -126,7 +124,7 @@ smart-email-assistant/
 
 1. Navigate to the backend directory:
    ```bash
-   cd email-writer-backend
+   cd email-writer-sb
    ```
 
 2. Configure your Groq API key. Open `src/main/resources/application.properties` and ensure it reads from environment variables (or add your key locally without committing it):
