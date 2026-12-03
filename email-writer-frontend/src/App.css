@@ -22,42 +22,31 @@ body {
 
 
 /* =========================================
-   APP
+   APP (LIGHT & DARK MODE BASE)
    ========================================= */
 
 .app {
   min-height: 100vh;
-
-  background:
-    radial-gradient(
-      circle at top left,
-      rgba(99, 102, 241, 0.10),
-      transparent 35%
-    ),
-    #f5f7fb;
-
+  background-color: #f5f7fb;
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
   color: #1f2937;
-
   transition:
-    background 0.35s ease,
+    background-color 0.35s ease,
     color 0.35s ease;
 }
 
-
-/* =========================================
-   DARK MODE
-   ========================================= */
-
 .app.dark-mode {
-  background:
-    radial-gradient(
-      circle at top left,
-      rgba(99, 102, 241, 0.16),
-      transparent 35%
-    ),
-    #0f172a;
-
+  background-color: #0f172a;
   color: #e5e7eb;
+}
+
+@media (max-width: 599px) {
+  .app {
+    background-attachment: scroll;
+  }
 }
 
 
@@ -67,66 +56,43 @@ body {
 
 .theme-toggle-container {
   position: absolute;
-
   top: 20px;
   right: 25px;
-
   z-index: 100;
 }
 
 .theme-toggle {
   min-width: 125px !important;
-
   height: 40px !important;
-
   border-radius: 20px !important;
-
   padding: 0 16px !important;
-
   text-transform: none !important;
-
   font-size: 13px !important;
-
   font-weight: 600 !important;
-
-  color: #374151 !important;
-
-  background: rgba(255, 255, 255, 0.9) !important;
-
-  border: 1px solid #e5e7eb !important;
-
-  box-shadow:
-    0 3px 10px rgba(15, 23, 42, 0.08) !important;
-
-  transition:
-    all 0.25s ease !important;
+  color: #1e293b !important;
+  background: rgba(255, 255, 255, 0.85) !important;
+  backdrop-filter: blur(8px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.95) !important;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08) !important;
+  transition: all 0.25s ease !important;
 }
 
 .theme-toggle:hover {
-  background: #eef2ff !important;
-
-  color: #4f46e5 !important;
-
+  background: #eff6ff !important;
+  color: #1d4ed8 !important;
   transform: translateY(-1px);
 }
 
-
 /* Dark theme button */
-
 .dark-mode .theme-toggle {
   color: #e5e7eb !important;
-
-  background: #1e293b !important;
-
+  background: rgba(30, 41, 59, 0.82) !important;
   border-color: #334155 !important;
-
-  box-shadow:
-    0 4px 12px rgba(0, 0, 0, 0.25) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35) !important;
 }
 
 .dark-mode .theme-toggle:hover {
-  background: #273449 !important;
-
+  background: rgba(39, 52, 73, 0.95) !important;
   color: #a5b4fc !important;
 }
 
@@ -147,39 +113,37 @@ body {
 
 .email-header {
   text-align: center;
-
   margin-bottom: 35px;
 }
 
 .email-header h1 {
   font-size: 38px;
-
-  font-weight: 700;
-
+  font-weight: 800;
   letter-spacing: -0.8px;
-
-  background:
-    linear-gradient(
-      135deg,
-      #4f46e5,
-      #7c3aed
-    );
-
+  background: linear-gradient(135deg, #0f172a 0%, #1e40af 100%);
   -webkit-background-clip: text;
-
   -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 1px 1px rgba(255, 255, 255, 0.6));
+}
+
+.dark-mode .email-header h1 {
+  background: linear-gradient(135deg, #818cf8, #c084fc);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: none;
 }
 
 .email-header p {
   margin-top: 8px;
-
-  color: #6b7280;
-
+  color: #1e293b;
   font-size: 15px;
+  font-weight: 500;
+  text-shadow: 0 1px 8px rgba(255, 255, 255, 0.85);
 }
 
 .dark-mode .email-header p {
-  color: #94a3b8;
+  color: #cbd5e1;
+  text-shadow: none;
 }
 
 
@@ -188,34 +152,25 @@ body {
    ========================================= */
 
 .email-card {
-  background: rgba(255, 255, 255, 0.96);
-
-  border: 1px solid #e5e7eb;
-
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.95);
   border-radius: 18px;
-
   padding: 30px;
-
   box-shadow:
-    0 10px 30px rgba(15, 23, 42, 0.08),
-    0 2px 8px rgba(15, 23, 42, 0.04);
-
+    0 12px 32px rgba(15, 23, 42, 0.10),
+    0 2px 6px rgba(30, 58, 138, 0.05);
   transition:
     background 0.35s ease,
     border-color 0.35s ease,
     box-shadow 0.35s ease;
 }
 
-
 /* Dark card */
-
 .dark-mode .email-card {
-  background: #1e293b;
-
-  border-color: #334155;
-
-  box-shadow:
-    0 15px 35px rgba(0, 0, 0, 0.30);
+  background: rgba(30, 41, 59, 0.82);
+  border-color: rgba(71, 85, 105, 0.65);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.40);
 }
 
 
@@ -224,25 +179,28 @@ body {
    ========================================= */
 
 .MuiTextField-root {
-  background: #ffffff;
-
+  background: rgba(255, 255, 255, 0.95);
   border-radius: 10px;
 }
 
-.dark-mode .MuiTextField-root {
-  background: #172033;
+.MuiInputLabel-root.Mui-focused {
+  color: #1d4ed8 !important;
 }
 
+.MuiOutlinedInput-root.Mui-focused fieldset {
+  border-color: #2563eb !important;
+}
+
+.dark-mode .MuiTextField-root {
+  background: rgba(15, 23, 42, 0.75);
+}
 
 /* Text */
-
 .dark-mode .MuiInputBase-input {
   color: #e5e7eb !important;
 }
 
-
 /* Labels */
-
 .dark-mode .MuiInputLabel-root {
   color: #94a3b8 !important;
 }
@@ -251,26 +209,17 @@ body {
   color: #a5b4fc !important;
 }
 
-
 /* Borders */
-
-.dark-mode
-.MuiOutlinedInput-root
-fieldset {
+.dark-mode .MuiOutlinedInput-root fieldset {
   border-color: #475569 !important;
 }
 
-.dark-mode
-.MuiOutlinedInput-root:hover
-fieldset {
+.dark-mode .MuiOutlinedInput-root:hover fieldset {
   border-color: #64748b !important;
 }
 
-.dark-mode
-.MuiOutlinedInput-root.Mui-focused
-fieldset {
+.dark-mode .MuiOutlinedInput-root.Mui-focused fieldset {
   border-color: #818cf8 !important;
-
   border-width: 2px !important;
 }
 
@@ -280,8 +229,7 @@ fieldset {
    ========================================= */
 
 .dark-mode .MuiFormControl-root {
-  background: #172033;
-
+  background: rgba(15, 23, 42, 0.75);
   border-radius: 10px;
 }
 
@@ -293,12 +241,9 @@ fieldset {
   color: #94a3b8 !important;
 }
 
-
 /* Dropdown menu */
-
 .dark-mode .MuiPaper-root {
   background: #1e293b !important;
-
   color: #e5e7eb !important;
 }
 
@@ -313,52 +258,34 @@ fieldset {
 
 .generate-button {
   height: 48px !important;
-
   border-radius: 10px !important;
-
   font-size: 15px !important;
-
   font-weight: 600 !important;
-
   text-transform: none !important;
-
-  background:
-    linear-gradient(
-      135deg,
-      #4f46e5,
-      #6366f1
-    ) !important;
-
-  box-shadow:
-    0 5px 15px
-    rgba(79, 70, 229, 0.25) !important;
-
+  background: linear-gradient(135deg, #1d4ed8, #2563eb) !important;
+  color: #ffffff !important;
+  box-shadow: 0 5px 15px rgba(29, 78, 216, 0.25) !important;
   transition:
     transform 0.2s ease,
     box-shadow 0.2s ease !important;
 }
 
 .generate-button:hover {
-  background:
-    linear-gradient(
-      135deg,
-      #4338ca,
-      #4f46e5
-    ) !important;
-
+  background: linear-gradient(135deg, #1e40af, #1d4ed8) !important;
   transform: translateY(-1px);
-
-  box-shadow:
-    0 8px 20px
-    rgba(79, 70, 229, 0.35) !important;
+  box-shadow: 0 8px 20px rgba(29, 78, 216, 0.35) !important;
 }
 
 .generate-button:disabled {
-  background: #64748b !important;
-
+  background: #e2e8f0 !important;
+  color: #64748b !important;
   box-shadow: none !important;
-
   transform: none !important;
+}
+
+.dark-mode .generate-button:disabled {
+  background: #334155 !important;
+  color: #94a3b8 !important;
 }
 
 
@@ -368,33 +295,22 @@ fieldset {
 
 .generated-section {
   margin-top: 28px;
-
   padding: 25px;
-
-  background: #ffffff;
-
-  border: 1px solid #e5e7eb;
-
+  background: rgba(255, 255, 255, 0.90);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.95);
   border-radius: 14px;
-
-  box-shadow:
-    0 5px 18px rgba(15, 23, 42, 0.05);
-
+  box-shadow: 0 5px 18px rgba(15, 23, 42, 0.05);
   transition:
     background 0.35s ease,
     border-color 0.35s ease;
 }
 
-
 /* Dark generated section */
-
 .dark-mode .generated-section {
-  background: #1e293b;
-
-  border-color: #334155;
-
-  box-shadow:
-    0 8px 20px rgba(0, 0, 0, 0.20);
+  background: rgba(30, 41, 59, 0.85);
+  border-color: rgba(71, 85, 105, 0.65);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
 }
 
 
@@ -404,17 +320,11 @@ fieldset {
 
 .generated-title {
   display: flex;
-
   align-items: center;
-
   gap: 10px;
-
   margin-bottom: 15px;
-
-  color: #111827;
-
+  color: #0f172a;
   font-size: 18px;
-
   font-weight: 600;
 }
 
@@ -429,26 +339,20 @@ fieldset {
 
 .ai-badge {
   display: inline-flex;
-
   align-items: center;
-
-  padding: 4px 9px;
-
+  padding: 4px 10px;
   border-radius: 20px;
-
   font-size: 11px;
-
   font-weight: 600;
-
-  color: #4f46e5;
-
-  background: #eef2ff;
+  color: #1d4ed8;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
 }
 
 .dark-mode .ai-badge {
   color: #c7d2fe;
-
   background: #312e81;
+  border-color: transparent;
 }
 
 
@@ -458,25 +362,19 @@ fieldset {
 
 .copy-button {
   margin-top: 14px !important;
-
   border-radius: 9px !important;
-
   text-transform: none !important;
-
   font-weight: 600 !important;
-
-  border-color: #6366f1 !important;
-
-  color: #4f46e5 !important;
+  border-color: #2563eb !important;
+  color: #1d4ed8 !important;
 }
 
 .copy-button:hover {
-  background: #eef2ff !important;
+  background: #eff6ff !important;
 }
 
 .dark-mode .copy-button {
   border-color: #818cf8 !important;
-
   color: #a5b4fc !important;
 }
 
@@ -491,25 +389,17 @@ fieldset {
 
 .error-message {
   margin-top: 15px;
-
   padding: 12px 15px;
-
   border-radius: 9px;
-
   color: #b91c1c;
-
   background: #fef2f2;
-
   border: 1px solid #fecaca;
-
   font-size: 14px;
 }
 
 .dark-mode .error-message {
   color: #fca5a5;
-
   background: #450a0a;
-
   border-color: #7f1d1d;
 }
 
@@ -528,7 +418,6 @@ fieldset {
    ========================================= */
 
 @media (max-width: 768px) {
-
   .theme-toggle-container {
     top: 12px;
     right: 12px;
@@ -536,13 +425,11 @@ fieldset {
 
   .theme-toggle {
     min-width: auto !important;
-
     padding: 0 12px !important;
   }
 
   .email-app-container {
     padding-top: 75px;
-
     padding-left: 15px;
     padding-right: 15px;
   }
@@ -560,9 +447,7 @@ fieldset {
   }
 }
 
-
 @media (max-width: 480px) {
-
   .email-header h1 {
     font-size: 26px;
   }
